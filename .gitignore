@@ -1,0 +1,20 @@
+# Build outputs
+build/
+dist/
+*.spec.bak
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+.eggs/
+
+# PyInstaller
+*.manifest
+*.pkg
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

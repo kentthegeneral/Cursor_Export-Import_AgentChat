@@ -1,0 +1,63 @@
+================================================================================
+  Cursor Chat Transfer — How to use (for end users)
+================================================================================
+
+WHAT THIS DOES
+--------------
+• Export: Saves ALL your Cursor Agent chats from this PC into one folder.
+• Import: Loads that folder into Cursor on another PC so you see the same chats.
+
+Result: The same chats, same messages, on both PCs (exactly the same).
+
+--------------------------------------------------------------------------------
+STEP 1 — ON PC-A (this PC): Export
+--------------------------------------------------------------------------------
+1. Double-click:  CursorExport_Import_AgentChat.exe
+2. Under "Export (this PC)":
+   • Click "Browse…" and choose a folder (e.g. Desktop or a USB drive).
+   • Click "Export all chats".
+3. A new folder will be created, e.g.:
+     CursorChatExport_2026-02-17_14-30-00
+   It contains all your chats. You can open it and see manifest.json and a
+   "chats" subfolder.
+4. Copy this ENTIRE folder to the other PC (USB, cloud, network).
+
+--------------------------------------------------------------------------------
+STEP 2 — ON PC-B (the other PC): Import
+--------------------------------------------------------------------------------
+1. Copy  CursorExport_Import_AgentChat.exe  to PC-B (if not already there).
+2. Close Cursor completely on PC-B (File → Exit or close the window).
+3. Double-click:  CursorExport_Import_AgentChat.exe
+4. Under "Import (this PC)":
+   • Click "Browse…" and choose the exported folder (the one that contains
+     manifest.json — e.g. CursorChatExport_2026-02-17_14-30-00).
+   • Click "Import all chats".
+5. When it says "Import done", restart Cursor on PC-B.
+6. Open the Agent panel — your chats will be there, exactly as on PC-A.
+
+--------------------------------------------------------------------------------
+IF CURSOR MOVES THE DATA (e.g. after an update)
+--------------------------------------------------------------------------------
+The app looks for Cursor's Agent chat data in this folder by default:
+
+  Windows:   %APPDATA%\Cursor  (e.g. C:\Users\<You>\AppData\Roaming\Cursor)
+  macOS:     ~/Library/Application Support/Cursor
+  Linux:     ~/.config/Cursor
+
+Inside that folder, chat data is in:
+  User\globalStorage\state.vscdb   (main Agent chat content)
+  User\workspaceStorage\<id>\state.vscdb   (per-project metadata)
+
+If export/import fails after a Cursor update (e.g. "No chats found"):
+  1. In the app, use the section at the bottom: "If export/import fails: set Cursor data folder".
+  2. Click "Set custom…" and select the folder that CONTAINS the "User" folder (the Cursor data root).
+  3. To find it manually: search your PC for "state.vscdb" inside a folder named "Cursor". The Cursor data root is the folder that contains "User"; inside User you see "globalStorage" and "workspaceStorage". Select that root (the parent of "User") as the custom path.
+
+--------------------------------------------------------------------------------
+TIPS
+--------------------------------------------------------------------------------
+• Always close Cursor before importing. Otherwise the database may be locked.
+• Keep the export folder intact (don’t delete or rename files inside).
+• You can run the .exe from any folder; no Python or other install needed.
+
+================================================================================
